@@ -87,7 +87,7 @@ Out of scope:
   - Private GitLab runners
   - Cross-region setups on AWS
 
-Rationales:
+Mini-ADRs:
   - I decided to use GitHub rather than GitLab. Most of the
     enterprise-level companies I worked for use GitLab, but smaller
     copmanies typically use GitHub, and Eurus is designed mostly for
@@ -107,3 +107,11 @@ Rationales:
     standard today. Wrappers such as Pulumi or Spacelift are avoided
     because (1) they might cause issues with governances and
     compliance, and (2) they are usually prescriptive and limiting.
+  - The environments will be organised in one repository, one
+    environment per folder. An alternative is to use one branch per
+    environment, and although I like this approach, the folder
+    approach is easier to reason with and work with, so more suitable
+    for the audience of this project.
+  - Usually, I am not in favour of mono-repos. However, in order to
+    facilitate cloning the code for these platforms, the number of
+    repositories will be kept low.
