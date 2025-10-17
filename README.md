@@ -1,5 +1,7 @@
 # Eurus
 
+## Generalities
+
 Eurus will be a collection of production-ready multi-tenant platforms,
 geared mostly towards small and medium-sized businesses.
 Enterprise-size business might want to use it, but in my experience it
@@ -15,6 +17,11 @@ It is declined into three versions:
   3. [eurus-k8s](eurus-k8s): A multi-tenant platform running purely on
      Kubernetes (although some cloud-specific addition will be
      required).
+
+Please check the top-level README file of each repo for more details
+and instructions on how to use.
+
+## Specifications
 
 Each reference platform will have the following capabilities:
   - Management of multiple environments, eg: dev, staging, prod
@@ -72,7 +79,9 @@ Each reference platform will have the following capabilities:
     complexity.
 
 Nice to have:
-  - Run containerised stateful workloads
+  - Run containerised stateful workloads (this is a nice to have
+    because in my experience, this is rarely required in actual
+    projects).
 
 Reference application: https://github.com/GoogleCloudPlatform/microservices-demo/
 
@@ -80,11 +89,10 @@ Out of scope:
   - Creation and management of AWS accounts
   - Compliance
   - Governance
-  - Self-hosted GitLab
+  - Self-hosted GitHub runners
   - User and permissions management for platform engineers, tenants
     and end users
-  - Configuration, permissions and branch protections in GitLab
-  - Private GitLab runners
+  - Configuration, permissions and branch protections in GitHub
   - Cross-region setups on AWS
 
 Mini-ADRs:
@@ -115,3 +123,21 @@ Mini-ADRs:
   - Usually, I am not in favour of mono-repos. However, in order to
     facilitate cloning the code for these platforms, the number of
     repositories will be kept low.
+
+## Miscellaneous
+
+Scenarios where a DR solution can help but not an HA solution:
+  - Ransomware
+  - Cyberattack/Insider threat
+  - Human error (eg: delete DB, misconfiguration)
+  - Massive cloud provider outage (eg: an entire AWS region goes down)
+  - Company found non-compliant and is forced to shutdown the entire
+    operation, and has to create a new compliant setup
+
+Example list of tags/labels:
+  - A descriptive name for the resource
+  - Name of Terragrunt unit, Helm chart or ArgoCD app that deployed
+    this resource
+  - File and line in source code
+  - Date and time the resource has been deployed for the first time
+  - Date and time the resource was last updated
