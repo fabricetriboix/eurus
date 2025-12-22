@@ -109,8 +109,8 @@ Mini-ADRs:
     vastly improve their experience. At a minimum, they should be able
     to run some pre-flight checks to increase the chances of the
     pipeline succeeding.
-  - The DR parameters are chosen to be reasonable for the target
-    audience.
+  - The disaster recovery RPO and RTO are chosen to be reasonable for
+    the target audience.
   - IaC will be done using OpenTofu because it is the de-facto
     standard today. Wrappers such as Pulumi or Spacelift are avoided
     because (1) they might cause issues with governances and
@@ -122,7 +122,8 @@ Mini-ADRs:
     for the audience of this project.
   - Usually, I am not in favour of mono-repos. However, in order to
     facilitate cloning the code for these platforms, the number of
-    repositories will be kept low.
+    repositories will be kept low, if possible one mono-repo per
+    platform.
 
 ## Miscellaneous
 
